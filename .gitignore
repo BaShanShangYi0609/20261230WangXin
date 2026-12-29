@@ -1,0 +1,36 @@
+# 运行数据、数据库、备份与密钥（真实数据只保留在本机）
+data/
+backend/.env
+.env
+.env.*
+!.env.example
+!backend/.env.example
+.workbuddy/
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# Python 依赖、缓存与测试临时目录
+backend/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+**/pytest-of-*/
+*.log
+
+# 前端依赖、构建与检查产物
+frontend/node_modules/
+frontend/dist/
+frontend/dist.next/
+frontend/dist.prev/
+frontend/build-check/
+frontend/vite.config.ts.timestamp-*
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

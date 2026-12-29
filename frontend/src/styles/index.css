@@ -1,0 +1,352 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 默认的深色配色；运行时由 appearance.ts 按用户选择覆盖。格式是 "R G B" 供 Tailwind 透明度使用 */
+:root {
+  --wl-neutral-50: 250 250 250;
+  --wl-neutral-100: 245 245 245;
+  --wl-neutral-200: 229 229 229;
+  --wl-neutral-300: 212 212 212;
+  --wl-neutral-400: 163 163 163;
+  --wl-neutral-500: 115 115 115;
+  --wl-neutral-600: 82 82 82;
+  --wl-neutral-700: 64 64 64;
+  --wl-neutral-800: 38 38 38;
+  --wl-neutral-900: 23 23 23;
+  --wl-neutral-950: 10 10 10;
+  --wl-brand-50: 255 251 235;
+  --wl-brand-100: 254 243 199;
+  --wl-brand-200: 253 230 138;
+  --wl-brand-300: 252 211 77;
+  --wl-brand-400: 251 191 36;
+  --wl-brand-500: 245 158 11;
+  --wl-brand-600: 217 119 6;
+  --wl-brand-700: 180 83 9;
+  --wl-brand-800: 146 64 14;
+  --wl-brand-900: 120 53 15;
+  --wl-brand-950: 69 26 3;
+  --wl-action-50: 255 251 235;
+  --wl-action-100: 254 243 199;
+  --wl-action-200: 253 230 138;
+  --wl-action-300: 252 211 77;
+  --wl-action-400: 207 131 3;
+  --wl-action-500: 245 158 11;
+  --wl-action-600: 217 119 6;
+  --wl-action-700: 180 83 9;
+  --wl-action-800: 146 64 14;
+  --wl-action-900: 120 53 15;
+  --wl-action-950: 69 26 3;
+  --wl-on-action: 15 23 42;
+  --wl-bg-image: none;
+  --wl-page-bg: #0a0a0a;
+  --wl-ui-scale: 1;
+  --wl-reader-scale: 1;
+  --wl-note-text: #e08a8a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  background-color: var(--wl-page-bg);
+  background-image: var(--wl-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--wl-neutral-700));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 界面字号：rem 类随根字号缩放，这些固定像素的小字也一起跟随 --wl-ui-scale。 */
+.split-pane .mm-tree,
+.split-pane .diagram-canvas {
+  margin: 0 !important;
+}
+.text-\[10px\] { font-size: calc(10px * var(--wl-ui-scale)); }
+.text-\[11px\] { font-size: calc(11px * var(--wl-ui-scale)); }
+.text-\[11\.5px\] { font-size: calc(11.5px * var(--wl-ui-scale)); }
+.text-\[12px\] { font-size: calc(12px * var(--wl-ui-scale)); }
+.text-\[13px\] { font-size: calc(13px * var(--wl-ui-scale)); }
+.text-\[15px\] { font-size: calc(15px * var(--wl-ui-scale)); }
+
+/* 浅色主题下，状态文字统一换成深色，避免原来的浅色文字在浅背景上看不清。 */
+:root[data-theme='light'] .text-emerald-100,
+:root[data-theme='light'] .text-emerald-300 {
+  color: #047857;
+}
+:root[data-theme='light'] .text-rose-50,
+:root[data-theme='light'] .text-rose-100,
+:root[data-theme='light'] .text-rose-200,
+:root[data-theme='light'] .text-rose-300,
+:root[data-theme='light'] .text-rose-400,
+:root[data-theme='light'] .hover\:text-rose-300:hover {
+  color: #be123c;
+}
+:root[data-theme='light'] .text-sky-300 {
+  color: #0369a1;
+}
+:root[data-theme='light'] .text-violet-200,
+:root[data-theme='light'] .text-violet-300 {
+  color: #6d28d9;
+}
+
+/* mermaid 渲染出来的 svg 由外层容器控制缩放：宽高铺满容器，去掉它自带的 max-width */
+.mermaid-host svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+}
+/* ---------- 知识树（横向思维导图样式：左根右枝 + 圆角折线连接） ---------- */
+.mm-tree {
+  display: inline-block;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', -apple-system, sans-serif;
+  color: #1f2937;
+  text-align: left;
+}
+.mm-row {
+  display: flex;
+  align-items: center;
+}
+.mm-label {
+  white-space: normal;
+  line-height: 1.55;
+  max-width: 380px;
+  flex-shrink: 0;
+}
+.mm-clickable {
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.12s, box-shadow 0.12s;
+}
+.mm-clickable:hover {
+  background: #f1f5f9;
+  box-shadow: 0 0 0 1px #cbd5e1;
+}
+.mm-label.mm-selected {
+  background: #fef3c7;
+  box-shadow: 0 0 0 2px #f59e0b;
+}
+.mm-root.mm-selected {
+  background: #0f766e;
+  box-shadow: 0 0 0 3px #f59e0b;
+}
+.mm-root {
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 10px 16px;
+  border-radius: 10px;
+  max-width: 220px;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.28);
+}
+.mm-root .mm-strong {
+  color: #ffffff;
+}
+.mm-l1 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #111827;
+}
+.mm-deep {
+  font-size: 14px;
+  color: #374151;
+}
+.mm-strong {
+  color: #0b6e8a;
+  font-weight: 600;
+}
+.mm-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 7px;
+  flex-shrink: 0;
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+.mm-row:hover > .mm-actions {
+  opacity: 1;
+}
+.mm-actions button {
+  font-size: 10px;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  background: #ffffff;
+  white-space: nowrap;
+}
+.mm-actions button:hover {
+  color: #0f766e;
+  border-color: #0f766e;
+  background: #ecfdf5;
+}
+.mm-actions button.mm-act-hit {
+  color: #0f766e;
+  border-color: #99f6e4;
+  background: #f0fdfa;
+  font-weight: 600;
+}
+.mm-actions button.mm-act-hit:hover {
+  background: #ccfbf1;
+  border-color: #0f766e;
+}
+.mm-actions button.mm-act-empty,
+.mm-actions button:disabled {
+  color: #94a3b8;
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  cursor: not-allowed;
+}
+.mm-actions button.mm-act-empty:hover,
+.mm-actions button:disabled:hover {
+  color: #94a3b8;
+  border-color: #e2e8f0;
+  background: #f8fafc;
+}
+/* 子节点列 */
+.mm-children {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-left: 6px;
+  padding-left: 36px;
+}
+/* 父节点 → 竖括号的水平引线 */
+.mm-children::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  margin-top: -1px;
+  background: #8fa8b8;
+}
+.mm-child {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 3px 0;
+}
+/* 单个子节点：一条直线 */
+.mm-child:only-child::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  margin-top: -1px;
+  background: #8fa8b8;
+}
+/* 第一个（多个时）：从中心向下拐的圆角线 */
+.mm-child:first-child:not(:only-child)::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  bottom: 0;
+  width: 18px;
+  border-left: 2px solid #8fa8b8;
+  border-top: 2px solid #8fa8b8;
+  border-top-left-radius: 10px;
+  margin-top: -1px;
+}
+/* 中间：竖直延续 */
+.mm-child:not(:first-child):not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid #8fa8b8;
+}
+/* 最后一个（多个时）：从上方下来拐向右侧的圆角线 */
+.mm-child:last-child:not(:only-child)::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 0;
+  bottom: 50%;
+  width: 18px;
+  border-left: 2px solid #8fa8b8;
+  border-bottom: 2px solid #8fa8b8;
+  border-bottom-left-radius: 10px;
+  margin-bottom: -1px;
+}
+
+/* 知识树每个知识点旁的可折叠笔记：收起时只有小标签，展开后浮出该知识点的全部笔记。 */
+.mm-part-notes {
+  position: relative;
+  flex-shrink: 0;
+  margin-left: 4px;
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+.mm-part-notes > summary {
+  cursor: pointer;
+  list-style: none;
+  border-radius: 5px;
+  border: 1px solid #f3c8c8;
+  background: #fff3f3;
+  color: #a84141;
+  padding: 2px 5px;
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: nowrap;
+  user-select: none;
+}
+.mm-part-notes > summary::-webkit-details-marker { display: none; }
+.mm-part-notes > summary::before { content: '▸ '; }
+.mm-part-notes[open] > summary::before { content: '▾ '; }
+.mm-part-notes-body {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  top: calc(100% + 5px);
+  width: 250px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 7px;
+  border: 1px solid #efc3c3;
+  border-radius: 8px;
+  background: #fff9f9;
+  box-shadow: 0 6px 20px rgba(80, 30, 30, 0.18);
+  color: #8f3434;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.mm-note-card { border-top: 1px dashed #f0caca; padding: 5px 3px; }
+.mm-note-card:first-child { border-top: 0; padding-top: 1px; }
+.mm-note-content { white-space: pre-wrap; word-break: break-word; font-family: 'KaiTi', 'STKaiti', 'FangSong', serif; font-size: 13px; }
+.mm-note-del {
+  margin-top: 2px;
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  cursor: pointer;
+  color: #b45309;
+  font-size: 10px;
+}
+.mm-note-del:hover { color: #b91c1c; text-decoration: underline; }
